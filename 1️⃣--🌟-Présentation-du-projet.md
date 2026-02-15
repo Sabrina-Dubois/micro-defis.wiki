@@ -5,5 +5,5 @@ Micro Défis est une application web permettant aux utilisateurs de :
 * Gérer leurs préférences et profil
 * Débloquer des niveaux et badges 🏆
 
-## **Objectif** principale 
+## **Objectif** principal
 →  Créer une habitude quotidienne simple et motivante.
