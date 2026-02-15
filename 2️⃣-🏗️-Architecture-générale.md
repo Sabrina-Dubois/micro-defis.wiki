@@ -1,5 +1,3 @@
-# 2️⃣ 🏗️ Architecture générale
-
 ## Stack technique
 * ⚡ Vue 3
 * ⚡ Vite
