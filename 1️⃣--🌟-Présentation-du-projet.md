@@ -1,5 +1,3 @@
-# 1️⃣ 🌟 Présentation du projet
-
 Micro Défis est une application web permettant aux utilisateurs de :
 * Compléter un défi chaque jour 🎯
 * Suivre leur progression (🔥 streak, XP, niveau)
