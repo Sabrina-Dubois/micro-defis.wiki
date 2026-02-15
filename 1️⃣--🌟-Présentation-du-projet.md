@@ -8,4 +8,4 @@ Micro Défis est une application web permettant aux utilisateurs de :
 * Débloquer des niveaux et badges 🏆
 
 ## **Objectif** principale 
--> Créer une habitude quotidienne simple et motivante.
+→  Créer une habitude quotidienne simple et motivante.
