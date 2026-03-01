@@ -1,7 +1,5 @@
 # Bienvenue sur le wiki de  Micro Défis 🔥!
 
-# 🌟 01 — Présentation du projet
-
 ## C'est quoi MicroDéfis ?
 
 MicroDéfis est une **Progressive Web App (PWA)** qui aide les utilisateurs à créer de bonnes habitudes quotidiennes grâce à des défis simples et motivants.
