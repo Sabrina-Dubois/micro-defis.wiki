@@ -1,4 +1,4 @@
-## Arborescence complète
+# Arborescence complète
 
 ```
 microdefis/
@@ -52,7 +52,7 @@ microdefis/
 
 ---
 
-## 📌 Règles importantes
+# 📌 Règles importantes
 
 - Les `views/` n'appellent **jamais** Supabase directement — elles passent par les stores
 - Les `services/` ne contiennent **que** des appels Supabase, pas de logique métier
