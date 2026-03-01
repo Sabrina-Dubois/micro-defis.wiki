@@ -1,45 +1,64 @@
-# 📚 Wiki MicroDefis — Documentation technique
+# 📚 Wiki MicroDéfis
 
-> Documentation complète du projet MicroDefis PWA.  
-> Dernière mise à jour : Février 2026
+> Documentation technique complète du projet MicroDéfis PWA.
+> Dernière mise à jour : Mars 2026
 
 ---
 
 ## 🗂️ Table des matières
 
-1. [🏗️ Architecture générale](#architecture)
-2. [🔔 Système de notifications](#notifications)
-3. [👑 Système Premium](#premium)
-4. [🗄️ Base de données Supabase](#supabase)
-5. [⚙️ Edge Functions](#edge-functions)
-6. [📱 Service Worker](#service-worker)
-7. [🚀 Déploiement](#deploiement)
-8. [🧪 Tester les fonctionnalités](#tests)
+1. 🌟 Présentation du projet
+2. 🏗️ Architecture générale
+3. 📁 Structure du projet
+4. 🧠 Gestion d'état — Stores Pinia
+5. 🗄️ Base de données Supabase
+6. 📱 Pages & fonctionnalités
+7. 🎯 Expérience utilisateur
+8. 📲 PWA
+9. 🔄 Migration vers Pinia
+10. 🚀 Déploiement
+11. 🔔 Push Notifications
+12. 👑 Système Premium
+13. 💳 Intégration Stripe
 
 ---
 
-## 🏗️ Architecture générale {#architecture}
+## ⚡ Démarrage rapide
 
-MicroDefis est une **Progressive Web App (PWA)** construite avec :
+```bash
+# Installer les dépendances
+npm install
 
-- **Frontend** : Vue 3 + Vuetify + Vite
-- **Backend** : Supabase (base de données + auth + edge functions)
-- **Notifications** : Web Push via VAPID + Supabase Edge Functions
-- **Paiement** : Stripe (abonnements)
-- **Hébergement** : Supabase Edge Functions pour le backend, Vercel/Netlify pour le front
+# Lancer en local
+npm run dev
 
-```
-Utilisateur (PWA)
-      ↓
-  Vue 3 + Vuetify
-      ↓
-  Supabase (Auth + DB)
-      ↓
-  Edge Functions (notifications, paiement)
-      ↓
-  Stripe (premium) / Web Push (notifs)
+# Build production
+npm run build
 ```
 
 ---
 
-*Wiki généré avec ❤️ pour MicroDefis*
+## 🔑 Concepts clés
+
+**Pattern global :**
+```
+load → store → affichage → action → update store → sync BDD
+```
+
+**Séparation des responsabilités :**
+- `services/` → parle à Supabase directement
+- `stores/` → état et logique métier
+- `views/` → affichage uniquement, appelle les stores
+
+---
+
+## 🔗 Liens utiles
+
+- [[Dashboard Supabase](https://supabase.com/dashboard)](https://supabase.com/dashboard)
+- [[Dashboard Stripe](https://dashboard.stripe.com/test)](https://dashboard.stripe.com/test)
+- [[Documentation Vue 3](https://vuejs.org/)](https://vuejs.org)
+- [[Documentation Supabase](https://supabase.com/docs)](https://supabase.com/docs)
+
+---
+
+*Wiki MicroDéfis — v1.0 — Mars 2026*
