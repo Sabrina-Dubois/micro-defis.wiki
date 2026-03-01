@@ -1,6 +1,4 @@
-# Bienvenue sur le wiki de  Micro Défis 🔥!
-
-## C'est quoi MicroDéfis ?
+# C'est quoi MicroDéfis ?
 
 MicroDéfis est une **Progressive Web App (PWA)** qui aide les utilisateurs à créer de bonnes habitudes quotidiennes grâce à des défis simples et motivants.
 
@@ -8,7 +6,7 @@ Chaque jour, l'utilisateur reçoit un défi adapté à son niveau et ses préfé
 
 ---
 
-## 🎯 Objectif principal
+# 🎯 Objectif principal
 
 > Créer une habitude quotidienne simple, visible et motivante.
 
@@ -18,7 +16,7 @@ Chaque jour, l'utilisateur reçoit un défi adapté à son niveau et ses préfé
 
 ---
 
-## 👤 Public cible
+# 👤 Public cible
 
 - Personnes qui veulent progresser dans leur quotidien
 - Utilisateurs qui cherchent une app simple et sans friction
@@ -26,7 +24,7 @@ Chaque jour, l'utilisateur reçoit un défi adapté à son niveau et ses préfé
 
 ---
 
-## ✨ Fonctionnalités principales
+# ✨ Fonctionnalités principales
 
 - Défi quotidien personnalisé selon le niveau et les catégories choisies
 - Suivi de la progression : streak 🔥, XP, niveau, badges 🏆
@@ -39,7 +37,7 @@ Chaque jour, l'utilisateur reçoit un défi adapté à son niveau et ses préfé
 
 ---
 
-## 👑 Gratuit vs Premium
+# 👑 Gratuit vs Premium
 
 **Gratuit**
 - Accès aux défis Débutant 🌱
