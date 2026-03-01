@@ -1,6 +1,4 @@
-# 🏗️ 02 — Architecture générale
-
-## Stack technique
+# Stack technique
 
 - **Vue 3 + Vite** → Frontend
 - **Vuetify** → Interface utilisateur
@@ -12,7 +10,7 @@
 
 ---
 
-## 🗺️ Schéma global
+# 🗺️ Schéma global
 
 ```
 Utilisateur (PWA)
@@ -28,7 +26,7 @@ Utilisateur (PWA)
 
 ---
 
-## 🔑 Principe global
+# 🔑 Principe global
 
 ```
 load → store → affichage → action → update store → sync BDD
@@ -38,7 +36,7 @@ Les données viennent toujours de Supabase, transitent par les stores Pinia, et 
 
 ---
 
-## 🗂️ Séparation des responsabilités
+# 🗂️ Séparation des responsabilités
 
 - `services/` → parle à Supabase directement
 - `stores/` → état global et logique métier
@@ -47,7 +45,7 @@ Les données viennent toujours de Supabase, transitent par les stores Pinia, et 
 
 ---
 
-## ☁️ Côté serveur (Supabase)
+# ☁️ Côté serveur (Supabase)
 
 - **Auth** → gestion des utilisateurs (inscription, connexion)
 - **Base de données** → PostgreSQL avec RLS (Row Level Security)
