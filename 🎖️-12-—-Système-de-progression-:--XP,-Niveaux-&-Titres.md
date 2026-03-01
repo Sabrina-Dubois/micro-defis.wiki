@@ -1,41 +1,37 @@
-## Vue d'ensemble
+# Vue d'ensemble
 
 Le système de progression est entièrement calculé depuis le nombre de défis complétés (`totalCompleted`). Aucune colonne supplémentaire en base de données n'est nécessaire.
 
 ---
 
-## 📐 Formule de calcul
+# 📐 Formule de calcul
 
-| Donnée | Formule |
-|---|---|
-| **XP actuel** | `(totalCompleted * 15) % 100` |
-| **Niveau** | `Math.floor((totalCompleted * 15) / 100) + 1` |
-| **XP pour niveau suivant** | `100` (fixe) |
-| **Progression barre** | `(xpActuel / 100) * 100` (en %) |
+- **XP actuel** → `(totalCompleted * 15) % 100`
+- **Niveau** → `Math.floor((totalCompleted * 15) / 100) + 1`
+- **XP pour niveau suivant** → `100` (fixe)
+- **Progression barre** → `(xpActuel / 100) * 100` (en %)
 
 > **Exemple :** 10 défis complétés → 150 XP total → Niveau 2, 50/100 XP
 
 ---
 
-## 🎖️ Rangs par niveau
+# 🎖️ Rangs par niveau
 
-| Niveau | Rang | Icône |
-|---|---|---|
-| 1 | Recrue | 🌱 |
-| 5 | Challenger | ⚡ |
-| 10 | Explorateur | 🧭 |
-| 20 | Aventurier | 🔥 |
-| 35 | Expert | 💪 |
-| 50 | Maître | 🏆 |
-| 75 | Légende | ⭐ |
+- Niveau 1 → Recrue 🌱
+- Niveau 5 → Challenger ⚡
+- Niveau 10 → Explorateur 🧭
+- Niveau 20 → Aventurier 🔥
+- Niveau 35 → Expert 💪
+- Niveau 50 → Maître 🏆
+- Niveau 75 → Légende ⭐
 
 Le rang affiché est toujours le plus élevé débloqué. Il se met à jour automatiquement sans rechargement.
 
 ---
 
-## 🧠 Logique — `statsStore.js`
+# 🧠 Logique — `statsStore.js`
 
-### Constante des rangs
+## Constante des rangs
 
 ```javascript
 const levelTitles = [
@@ -49,7 +45,7 @@ const levelTitles = [
 ];
 ```
 
-### Computed `userTitle`
+## Computed `userTitle`
 
 ```javascript
 const userTitle = computed(() => {
@@ -60,20 +56,11 @@ const userTitle = computed(() => {
 
 > On inverse le tableau pour trouver le rang le plus haut débloqué en premier.
 
-### Exposer dans le `return`
-
-```javascript
-return {
-  // ... existant ...
-  userTitle,
-};
-```
-
 ---
 
-## 🖥️ Affichage — `ProfilPage.vue`
+# 🖥️ Affichage — `ProfilPage.vue`
 
-Le rang est affiché sous le nom avec un label **"Rang"** pour que l'utilisateur comprenne immédiatement ce que c'est.
+Le rang est affiché sous le nom avec un label **"Rang"** :
 
 ```html
 <div style="display: flex; align-items: center; gap: 6px; margin-top: 6px;">
@@ -96,30 +83,28 @@ Le rang est affiché sous le nom avec un label **"Rang"** pour que l'utilisateur
 
 ---
 
-## 💡 Décisions de conception
+# 💡 Décisions de conception
 
 **Pourquoi "Rang" et pas "Titre" ou "Niveau" ?**
 Le mot "Rang" est court, universel dans les apps de gamification, et compris immédiatement sans explication.
 
 **Pourquoi les rangs sont en dur dans le code ?**
-C'est de la config, pas de la data. Ça évite un appel Supabase inutile à chaque chargement. Si un jour tu veux les modifier sans redéployer, il suffira de les migrer dans une table `level_titles` en base.
+C'est de la config, pas de la data. Ça évite un appel Supabase inutile à chaque chargement. Si tu veux les modifier sans redéployer, il suffit de les migrer dans une table `level_titles`.
 
 **Pourquoi les rangs ne débloquent pas de fonctionnalités ?**
 Pour ne pas cannibaliser le Premium. Les rangs récompensent la fidélité (cosmétique), le Premium récompense ceux qui veulent plus de contrôle (fonctionnel).
 
 ---
 
-## 🔗 Liens avec le reste de l'app
+# 🔗 Liens avec le reste de l'app
 
-| Système | Relation |
-|---|---|
-| **Premium** | Fonctionnalités avancées, indépendant du niveau |
-| **Badges** | Débloqués par streak et totalCompleted, même page profil |
-| **Streak Shield** | Fonctionnalité Premium pour protéger sa progression |
+- **Premium** → fonctionnalités avancées, indépendant du niveau
+- **Badges** → débloqués par streak et `totalCompleted`, même page profil
+- **Streak Shield** → fonctionnalité Premium pour protéger sa progression
 
 ---
 
-## 🗂️ Fichiers concernés
+# 🗂️ Fichiers concernés
 
 ```
 src/
@@ -128,3 +113,7 @@ src/
 └── views/
     └── ProfilPage.vue      ← affichage du rang sous le nom
 ```
+
+---
+
+*Wiki MicroDéfis — v1.0 — Mars 2026*
