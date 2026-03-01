@@ -1,5 +1,3 @@
-# 📁 03 — Structure du projet
-
 ## Arborescence complète
 
 ```
