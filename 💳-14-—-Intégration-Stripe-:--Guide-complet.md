@@ -263,6 +263,86 @@ Tu dois voir `premium = true` et `stripe_customer_id = cus_xxx`.
 
 ---
 
+# 🖥️ Option CLI — Stripe CLI
+
+Si tu préfères travailler depuis le terminal, voici l'équivalent de chaque étape via le CLI Stripe.
+
+### Installation
+
+```bash
+brew install stripe/stripe-cli/stripe
+```
+
+### Connexion
+
+```bash
+stripe login
+```
+
+## Créer un produit et ses prix
+
+```bash
+# Créer le produit
+stripe products create \
+  --name="Pass Premium MicroDéfis" \
+  --description="Accès illimité à tous les défis, niveaux et catégories"
+
+# Créer le prix hebdomadaire (récupère product_id depuis la commande précédente)
+stripe prices create \
+  --product=prod_xxx \
+  --unit-amount=99 \
+  --currency=eur \
+  --recurring[interval]=week
+
+# Créer le prix mensuel
+stripe prices create \
+  --product=prod_xxx \
+  --unit-amount=299 \
+  --currency=eur \
+  --recurring[interval]=month
+
+# Créer le prix annuel
+stripe prices create \
+  --product=prod_xxx \
+  --unit-amount=1999 \
+  --currency=eur \
+  --recurring[interval]=year
+```
+
+## Écouter les webhooks en local
+
+Le CLI Stripe permet de recevoir les webhooks Stripe directement sur ton ordi en local, sans avoir besoin d'une URL publique.
+
+```bash
+stripe listen --forward-to http://localhost:54321/functions/v1/stripe-webhook
+```
+
+Le CLI affiche alors un `whsec_...` temporaire à utiliser dans ton `.env` local pour tester.
+
+## Déclencher un événement de test manuellement
+
+```bash
+# Simuler un abonnement créé
+stripe trigger customer.subscription.created
+
+# Simuler un abonnement supprimé
+stripe trigger customer.subscription.deleted
+```
+
+## Lister les produits et prix
+
+```bash
+stripe products list
+stripe prices list
+```
+
+## Différence Dashboard vs CLI
+
+- **Dashboard** → plus visuel, idéal pour commencer et configurer
+- **CLI** → plus rapide pour tester les webhooks en local, pas besoin d'URL publique
+
+---
+
 # Étape 8 — Passer en production
 
 1. Activer le compte Stripe réel (renseigner IBAN pour recevoir les virements)
