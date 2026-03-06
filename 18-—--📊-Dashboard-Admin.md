@@ -13,12 +13,12 @@ Le dashboard admin repose sur 4 éléments qui travaillent ensemble :
 Flux complet :
 
 > Admin navigue vers `/admin`
-> → Router vérifie `is_admin = true` dans `user_profiles`
-> → `AdminDashboard.vue` s'affiche
-> → appelle l'Edge Function `admin-stats`
-> → Edge Function récupère toutes les données (bypass RLS)
-> → renvoie les stats en JSON
-> → dashboard affiche les vraies données 📊
+> - Router vérifie `is_admin = true` dans `user_profiles`
+> - `AdminDashboard.vue` s'affiche
+> - appelle l'Edge Function `admin-stats`
+> - Edge Function récupère toutes les données (bypass RLS)
+> - renvoie les stats en JSON
+> - dashboard affiche les vraies données 📊
 
 ---
 
