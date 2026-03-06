@@ -198,10 +198,11 @@ created_at  TIMESTAMPTZ
 - Table `activity_logs` créée avec RLS
 - Triggers automatiques pour les 3 types d'événements
 - Dashboard branché sur les vraies données Supabase
+- Ajouter un trigger `PUSH` quand une campagne de notifs est envoyée
 
 **🔜 À faire**
 
 - Brancher le bouton de période (7j / 30j / 3m / 1a) sur les vraies requêtes
-- Ajouter un trigger `PUSH` quand une campagne de notifs est envoyée
+
 - Nettoyer les vieux logs (garder seulement les 30 derniers jours)
 
