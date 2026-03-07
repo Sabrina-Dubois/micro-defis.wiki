@@ -5,7 +5,8 @@ Les torches permettent aux utilisateurs Premium de protéger leur flamme (streak
 | | |
 |---|---|
 | 🔥 | Flamme = nombre de jours consécutifs de défis complétés |
-| 🕯️ | Torche = protection qui préserve la flamme en cas de jour raté |
+| 🕯️ | Torche allumée = protection disponible |
+| 🧯 | Extincteur = slot vide, torche consommée ou pas encore gagnée |
 | 👑 | Réservé aux utilisateurs Premium uniquement |
 
 ## Règles
@@ -36,7 +37,7 @@ DO $$ BEGIN
 END $$;
 ```
 
-### Trigger — Attribution automatique
+## Trigger — Attribution automatique
 
 S'exécute après chaque insertion dans `daily_completions`. Si l'utilisateur est Premium et que son nombre de flames est un multiple de 7 → +1 torche (max 3).
 
@@ -90,7 +91,34 @@ $$ LANGUAGE plpgsql SECURITY DEFINER;
 
 ---
 
-# 3. Front-end
+# 3. Affichage visuel
+
+Les 3 slots sont toujours affichés. Emoji selon état :
+
+| État | Emoji | Condition |
+|------|-------|-----------|
+| Torche allumée | 🕯️ | `i <= streakShields` |
+| Slot vide | 🧯 | `i > streakShields` |
+
+Le 🧯 (extincteur) a été choisi pour représenter une torche consommée ou pas encore gagnée — il évoque "absence de feu" sans être négatif comme un ❌.
+
+```html
+<span v-for="i in 3" :key="i" class="shield-icon" :class="{ empty: i > streakShields }">
+  {{ i > streakShields ? "🧯" : "🕯️" }}
+</span>
+```
+
+## États possibles
+
+- 0 torche → 🧯🧯🧯 + label "Plus de torches · complète des défis pour en gagner"
+- 1 torche → 🕯️🧯🧯
+- 2 torches → 🕯️🕯️🧯
+- 3 torches → 🕯️🕯️🕯️
+- Non Premium → bloc grisé + "🔒 Torches réservées au Premium"
+
+---
+
+# 4. Front-end
 
 ## `userStore.js` — Ajout de streak_shields
 
@@ -197,7 +225,7 @@ function declineShield() {
 
 ---
 
-# 4. Flux utilisateur
+# 5. Flux utilisateur
 
 ## Scénario — Gain d'une torche
 
@@ -222,7 +250,7 @@ function declineShield() {
 
 ---
 
-# 5. Réinitialisation manuelle (tests)
+# 6. Réinitialisation manuelle (tests)
 
 Remettre les torches après des tests :
 
